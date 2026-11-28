@@ -19,6 +19,12 @@ const VID = "303A"
 
 var PIDs = []string{"4013", "4033"}
 
+// With a gamepad on, the whole device takes the pad's IDs, because Windows and
+// Linux only drive the pad under them: a wired Xbox 360 pad, or HORI's Pokken
+// pad. The real pads have no serial port, so a serial port under these IDs is
+// ESP-KVM's.
+var padIDs = [][2]string{{"045E", "028E"}, {"0F0D", "0092"}}
+
 // ErrNotFound is returned when no ESP-KVM port is attached.
 var ErrNotFound = errors.New("no ESP-KVM serial port found: in ESP-KVM's settings set \"Serial port over USB\" to \"ESP-KVM Tools\"")
 
@@ -29,16 +35,27 @@ func Find() (string, error) {
 		return "", err
 	}
 	for _, p := range ports {
-		if !strings.EqualFold(p.vid, VID) {
-			continue
-		}
-		for _, pid := range PIDs {
-			if strings.EqualFold(p.pid, pid) {
-				return p.name, nil
-			}
+		if ours(p.vid, p.pid) {
+			return p.name, nil
 		}
 	}
 	return "", ErrNotFound
+}
+
+func ours(vid, pid string) bool {
+	if strings.EqualFold(vid, VID) {
+		for _, p := range PIDs {
+			if strings.EqualFold(pid, p) {
+				return true
+			}
+		}
+	}
+	for _, id := range padIDs {
+		if strings.EqualFold(vid, id[0]) && strings.EqualFold(pid, id[1]) {
+			return true
+		}
+	}
+	return false
 }
 
 type found struct{ name, vid, pid string }

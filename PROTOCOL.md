@@ -1,6 +1,6 @@
 # ESP-KVM Tools protocol
 
-Version 1. The device and ESP-KVM Tools talk over the USB serial port that ESP-KVM gives the target when "Serial port over USB" is set to "ESP-KVM Tools". The port is USB vendor 0x303A, product 0x4013, or 0x4033 when the USB speaker is on too.
+Version 1. The device and ESP-KVM Tools talk over the USB serial port that ESP-KVM gives the target when "Serial port over USB" is set to "ESP-KVM Tools". The port is USB vendor 0x303A, product 0x4013, or 0x4033 when the USB speaker is on too. With a gamepad on, the device has the pad's IDs instead: 0x045E:0x028E (Xbox 360) or 0x0F0D:0x0092 (HORI).
 
 ## Lines
 

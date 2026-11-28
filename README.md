@@ -21,7 +21,7 @@ ESP-KVM adds a USB serial port to the target when "Serial port over USB" in its 
 - Windows 10 and 11: a COM port
 - macOS: /dev/cu.usbmodem…
 
-ESP-KVM Tools finds the port by its USB IDs (303A:4013, or 303A:4033 when the USB speaker is on too), so the number it gets does not matter.
+ESP-KVM Tools finds the port by its USB IDs (303A:4013, or 303A:4033 when the USB speaker is on too), so the number it gets does not matter. With a gamepad on, ESP-KVM has the pad's IDs (045E:028E for the Xbox 360 pad, 0F0D:0092 for the HORI pad), and those are taken too.
 
 ## Install
 

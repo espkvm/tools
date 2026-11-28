@@ -32,15 +32,20 @@ u espkvm-tools - "ESP-KVM Tools"
 
 // ModemManager keeps its hands off the port. The system service gets it through
 // its group. In desktop mode the user at the screen may open it (uaccess).
-// 4033 is the same port with the USB speaker on too.
+// 4033 is the same port with the USB speaker on too. With a gamepad on, the
+// device has the pad's IDs: a real pad has no tty, so these only match ESP-KVM.
 const udevSystem = `# ESP-KVM Tools port (installed by espkvm-tools)
 SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="4013", ENV{ID_MM_DEVICE_IGNORE}="1", GROUP="espkvm-tools", MODE="0660", SYMLINK+="espkvm-tools"
 SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="4033", ENV{ID_MM_DEVICE_IGNORE}="1", GROUP="espkvm-tools", MODE="0660", SYMLINK+="espkvm-tools"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="045e", ATTRS{idProduct}=="028e", ENV{ID_MM_DEVICE_IGNORE}="1", GROUP="espkvm-tools", MODE="0660", SYMLINK+="espkvm-tools"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0f0d", ATTRS{idProduct}=="0092", ENV{ID_MM_DEVICE_IGNORE}="1", GROUP="espkvm-tools", MODE="0660", SYMLINK+="espkvm-tools"
 `
 
 const udevDesktop = `# ESP-KVM Tools port (installed by espkvm-tools)
 SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="4013", ENV{ID_MM_DEVICE_IGNORE}="1", TAG+="uaccess", SYMLINK+="espkvm-tools"
 SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="4033", ENV{ID_MM_DEVICE_IGNORE}="1", TAG+="uaccess", SYMLINK+="espkvm-tools"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="045e", ATTRS{idProduct}=="028e", ENV{ID_MM_DEVICE_IGNORE}="1", TAG+="uaccess", SYMLINK+="espkvm-tools"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0f0d", ATTRS{idProduct}=="0092", ENV{ID_MM_DEVICE_IGNORE}="1", TAG+="uaccess", SYMLINK+="espkvm-tools"
 `
 
 // It reads the port, /etc/os-release, /proc and the interfaces, and may run
